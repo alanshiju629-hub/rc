@@ -1,0 +1,27 @@
+{% extends "doctor/doc_index.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="">
+  <table class="table table-striped" border="1"  style="background: #fff">
+    <tr>
+      <td>Sl no</td>
+      <td>Appointment date</td>
+      <td>Doctor name</td>
+      <td>Medicine name</td>
+      <td>Dosage</td>
+      <td>Days</td>
+      <td>disease_name</td>
+    </tr>
+      {% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+  <td>{{ i.APPOINTMENT.SCHEDULE.date }}</td>
+      <td>{{ i.APPOINTMENT.SCHEDULE.DOCTOR.name }}</td>
+      <td>{{ i.MEDICINE.name }}</td>
+      <td>{{ i.dosage }}</td>
+      <td>{{ i.days }}</td>
+      <td>{{ i.disease_name }}</td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+{% endblock %}

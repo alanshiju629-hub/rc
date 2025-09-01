@@ -1,0 +1,86 @@
+{% extends "doctor/doc_index.html" %}
+{% block body %}
+<forms action="/doc_view_profile_post" method="post" enctype="multipart/form-data" >
+{#  <div  class="search-container">#}
+{#    <input type="text" id="search" placeholder="Search..." class="form-control" onkeyup="filterTable()">#}
+{#  </div>#}
+    <table class="table table-striped" width="200" border="1" id="dataTable" style="background: #fff">
+    <tr>
+      <td>Name</td>
+      <td><input type="text" name="textfield" id="textfield" value="{{ data.name }}" /></td>
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td><input type="text" name="textfield2" id="textfield2" value="{{ data.email }}" /></td>
+    </tr>
+    <tr>
+      <td>Phone No</td>
+      <td><input type="text" name="textfield3" id="textfield3" value="{{ data.phone }}" /></td>
+    </tr>
+    <tr>
+      <td>Specialization</td>
+      <td><input type="text" name="textfield4" id="textfield4" value="{{ data.specialization }}" /></td>
+    </tr>
+    <tr>
+      <td>Image</td>
+      <td><img src="{{ data.image }}" height="100" width="100" />
+          <input type="file" name="fileField" id="fileField" /></td>
+    </tr>
+    <tr>
+      <td>Gender</td>
+      <td><input type="radio" name="radio" id="radio" value="Male" {% if data.gender == "Male" %} checked {% endif %}/>Male
+      <input type="radio" name="radio" id="radio2" value="Female" {% if data.gender == "Female" %} checked {% endif %}/>Female
+      <input type="radio" name="radio" id="radio3" value="Other" {% if data.gender == "Other" %} checked {% endif %}/>Other</td>
+    </tr>
+    <tr>
+      <td>Experience</td>
+      <td><input type="text" name="exp" id="textfield5" value="{{ data.experience }}"  /></td>
+    </tr>
+    <tr>
+      <td>qualification</td>
+      <td><input type="text" name="textfield6" id="textfield6" value="{{ data.qualification }}"  /></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><input type="submit" name="button" id="button" value="Update" class="btn btn-primary"/></td>
+    </tr>
+  </table>
+</forms>
+{#<style>#}
+{#  .search-container {#}
+{#    display: flex;#}
+{#    justify-content: flex-end;#}
+{#    margin-bottom: 20px;#}
+{#  }#}
+{#  #search {#}
+{#    width: 20%;#}
+{#  }#}
+{#</style>#}
+{#<script>#}
+{##}
+{#function filterTable() {#}
+{#  var input, filter, table, tr, td, i, j, txtValue, visibleRowCount;#}
+{#  input = document.getElementById("search");#}
+{#  filter = input.value.toLowerCase();#}
+{#  table = document.getElementById("dataTable");#}
+{#  tr = table.getElementsByTagName("tr");#}
+{#  visibleRowCount = 0;#}
+{##}
+{#  for (i = 1; i < tr.length; i++) { // Start from 1 to skip header row#}
+{#    tr[i].style.display = "none";#}
+{#    td = tr[i].getElementsByTagName("td");#}
+{#    for (j = 0; j < td.length; j++) {#}
+{#      if (td[j]) {#}
+{#        txtValue = td[j].textContent || td[j].innerText;#}
+{#        if (txtValue.toLowerCase().indexOf(filter) > -1) {#}
+{#          tr[i].style.display = "";#}
+{#          visibleRowCount++;#}
+{#          break;#}
+{#        }#}
+{#      }#}
+{#    }#}
+{#  }#}
+{##}
+{#}#}
+{#</script>#}
+
+{% endblock %}

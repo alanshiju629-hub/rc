@@ -1,0 +1,45 @@
+{% extends "doctor/doc_index.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/doc_edit_schedule_management_post/{{ data.id }}">
+  <table class="table table-striped" width="200" border="1"  style="background: #fff">
+    <tr>
+      <td>Date</td>
+      <td><input type="date" name="textfield" id="textfield" value="{{ data.date }}" placeholder="YYYY-mm-dd"/>
+
+      </td>
+    </tr>
+    <tr>
+      <td>From Time</td>
+      <td><input type="time" name="textfield2" id="textfield2" value="{{ data.from_time }}"/></td>
+    </tr>
+    <tr>
+      <td>To Time</td>
+      <td><input type="time" name="textfield3" id="textfield3" value="{{ data.to_time }}"/></td>
+    </tr>
+    <tr>
+      <td>Token</td>
+      <td><input type="text" name="textfield4" id="textfield4" value="{{ data.token }}"/></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><input type="submit" name="button" id="button" value="Update" class="btn btn-primary"/></td>
+    </tr>
+  </table>
+<script>
+var today = new Date();
+var dd = today.getDate();
+var mm = today.getMonth() + 1; //January is 0!
+var yyyy = today.getFullYear();
+
+if (dd < 10) {
+   dd = '0' + dd;
+}
+
+if (mm < 10) {
+   mm = '0' + mm;
+}
+
+today = yyyy + '-' + mm + '-' + dd;
+document.getElementById("textfield").setAttribute("min", today);
+</script>
+</form>
+{% endblock %}

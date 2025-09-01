@@ -1,0 +1,14 @@
+{% extends "user/user_index.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/phrmy_send_damaged_reason_post/{{ id }}">
+  <table class="table table-striped" border="1"style="background: #fff">
+      <tr>
+      <td>Reason</td>
+          <td><textarea cols="45" rows="5" name="textfield2" id="textfield2" required></textarea></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><input type="submit" name="button" id="button" value="Send" class="btn btn-primary"/></td>
+    </tr>
+  </table>
+</form>
+{% endblock %}

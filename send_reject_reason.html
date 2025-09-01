@@ -1,0 +1,14 @@
+{% extends "admin/index.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/adm_send_reject_reason_post/{{ id }}">
+  <table class="table table-striped" border="1"style="background: #fff">
+      <tr>
+      <td>reject_reason</td>
+      <td><input type="text" name="textfield" id="textfield2" required /></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><input type="submit" name="button" id="button" value="Reject" class="btn btn-primary"/></td>
+    </tr>
+  </table>
+</form>
+{% endblock %}

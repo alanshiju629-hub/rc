@@ -1,0 +1,90 @@
+{% extends "doctor/doc_index.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" onsubmit="return validate()" action="/doc_schedule_management_post" onsubmit="return validate()">
+  <table class="table table-striped" width="200" border="1" style="background: #fff">
+    <tr>
+      <td>Date</td>
+      <td><input type="date" name="textfield" id="textfield" required/></td>
+    </tr>
+    <tr>
+      <td>From Time</td>
+      <td><input type="time" name="textfield2" id="textfield2" required/></td>
+    </tr>
+    <tr>
+      <td>To Time</td>
+      <td><input type="time" name="textfield3" id="textfield3" required/></td>
+    </tr>
+    <tr>
+      <td>Token</td>
+      <td><input type="text" name="textfield4" id="textfield4" required pattern="[0-9]{*}"/></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><input type="submit" name="button" id="button" value="Add" class="btn btn-primary"/></td>
+    </tr>
+  </table>
+<script>
+var today = new Date();
+var dd = today.getDate();
+var mm = today.getMonth() + 1; //January is 0!
+var yyyy = today.getFullYear();
+
+if (dd < 10) {
+   dd = '0' + dd;
+}
+
+if (mm < 10) {
+   mm = '0' + mm;
+}
+
+today = yyyy + '-' + mm + '-' + dd;
+document.getElementById("textfield").setAttribute("min", today);
+</script>
+<script src="/static/temp/js/jquery.min.js" ></script>
+<script>
+    $(document).ready(function() {
+  $('#textfield2').on('blur', function() {
+    // Get the value of the first time input
+    var time1 = $(this).val();
+    alert(time1)
+
+    // Set the min attribute of the second time input to the value of the first one
+    $('#textfield3').attr('value', time1);
+  });
+});
+</script>
+<script>
+    function validate(){
+        var dt=document.getElementById("textfield").value;
+        var ftime=document.getElementById("textfield2").value;
+        var ttime=document.getElementById("textfield3").value;
+        var [hours1, minutes1] = ftime.split(":").map(Number);
+            var [hours2, minutes2] = ttime.split(":").map(Number);
+            var [dat, mnth, yr] = dt.split("-").map(Number);
+
+            // Create Date objects for comparison (set the same date, just compare the time)
+            var date1 = new Date(yr, mnth, dat, hours1, minutes1); // Use an arbitrary date
+            var date2 = new Date(yr, mnth, dat, hours2, minutes2); // Use an arbitrary date
+
+
+            // Compare the two dates (times)
+            if (date1 < date2) {
+{#                alert('Time 1 is greater than Time 2');#}
+                return true;
+            } else {
+                alert("To time cannot be less than from time")
+            }
+            return false;
+    }
+</script>
+<script>
+    function validate() {
+        var rate=document.getElementById("textfield4").value;
+        if (isNaN(token)){
+            alert('Enter valid token no');
+            return false;
+        }
+
+    }
+    </script>
+</form>
+{% endblock %}

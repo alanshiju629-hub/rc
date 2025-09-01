@@ -1,0 +1,26 @@
+{% extends "admin/index.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/adm_add_pharmacy_post">
+  <table class="table table-striped" border="1"  style="background: #fff">
+    <tr>
+      <td>Pharmacy Name</td>
+      <td><input type="text" name="textfield" id="textfield" required pattern="[A-Za-z]{*}" /></td>
+    </tr>
+    <tr>
+      <td>Floor No</td>
+      <td><input type="text" name="textfield2" id="textfield2" required pattern="[0-9]" /></td>
+    </tr>
+    <tr>
+      <td>Contact No</td>
+      <td><input type="text" name="textfield3" id="textfield3" required pattern="[6-9][0-9]{9}" /></td>
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td><input type="email" name="textfield4" id="textfield4" required  pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" /></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><input type="submit" name="button" id="button" value="Add" class="btn btn-primary" /></td>
+    </tr>
+  </table>
+</form>
+{% endblock %}

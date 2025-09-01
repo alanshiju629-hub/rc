@@ -1,0 +1,14 @@
+{% extends "pharmacy/phrmy_index.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/phrmy_add_bill_post/{{ id }}">
+    <table class="table table-striped" width="200" border="1" style="background: #fff">
+  <tr>
+    <td>Amount</td>
+    <td><input type="text" name="textfield" id="textfield" required pattern="[0-9]"/></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><input type="submit" name="button" id="button" value="Add"class="btn btn-primary" /></td>
+  </tr>
+</table>
+</form>
+{% endblock %}

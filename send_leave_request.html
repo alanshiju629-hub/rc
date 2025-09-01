@@ -1,0 +1,87 @@
+{% extends "doctor/doc_index.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/doc_send_leave_request_post">
+  <table class="table table-striped" border="1"  style="background: #fff">
+      <tr>
+      <td>From Date</td>
+      <td><input type="date" name="textfield" id="textfield" required/></td>
+    </tr>
+      <tr>
+      <td>To Date</td>
+      <td><input type="date" name="textfield3" id="textfield3"required/></td>
+    </tr>
+      <tr>
+      <td>Reason</td>
+      <td><input type="text" name="textfield2" id="textfield2" required pattern="[A-Z a-z"/></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><input type="submit" name="button" id="button" value="Send" class="btn btn-primary"/></td>
+    </tr>
+  </table>
+</form>
+    <script>
+var today = new Date();
+var dd = today.getDate();
+var mm = today.getMonth() + 1; //January is 0!
+var yyyy = today.getFullYear();
+
+if (dd < 10) {
+   dd = '0' + dd;
+}
+
+if (mm < 10) {
+   mm = '0' + mm;
+}
+
+today = yyyy + '-' + mm + '-' + dd;
+document.getElementById("textfield").setAttribute("min", today);
+</script>
+
+    <script>
+var today = new Date();
+var dd = today.getDate();
+var mm = today.getMonth() + 1; //January is 0!
+var yyyy = today.getFullYear();
+
+if (dd < 10) {
+   dd = '0' + dd;
+}
+
+if (mm < 10) {
+   mm = '0' + mm;
+}
+
+today = yyyy + '-' + mm + '-' + dd;
+document.getElementById("textfield3").setAttribute("min", today);
+</script>
+
+<script>
+var today = new Date();
+var dd = today.getDate();
+var mm = today.getMonth() + 1; // January is 0!
+var yyyy = today.getFullYear();
+
+if (dd < 10) {
+   dd = '0' + dd;
+}
+
+if (mm < 10) {
+   mm = '0' + mm;
+}
+
+today = yyyy + '-' + mm + '-' + dd;
+
+// Set the minimum date for the "from date" input (textfield)
+document.getElementById("textfield").setAttribute("min", today);
+
+// Update the "to date" input's minimum date whenever the "from date" is selected
+document.getElementById("textfield").addEventListener("input", function() {
+    var fromDate = document.getElementById("textfield").value;
+    document.getElementById("textfield3").setAttribute("min", fromDate);
+});
+
+// Set the minimum date for the "to date" input initially (it will update after "from date" is selected)
+document.getElementById("textfield3").setAttribute("min", today);
+</script>
+
+{% endblock %}

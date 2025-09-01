@@ -1,0 +1,54 @@
+{% extends "doctor/doc_index.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/doc_add_prescription_post/{{ id }}#content">
+<table class="table table-striped" width="200" border="1"  style="background: #fff">
+  <tr>
+    <td>Medicine</td>
+    <td><select name="select" id="select">
+        {% for i in data2 %}
+            <option value="{{ i.id }}">{{ i.name }}</option>
+        {% endfor %}
+    </select></td>
+  </tr>
+  <tr>
+    <td>Dosage</td>
+    <td><input type="text" name="textfield" id="textfield" required pattern="[0-9]-[0-9]-[0-9]" placeholder="0-0-0"/></td>
+  </tr>
+  <tr>
+    <td>Days</td>
+    <td><input type="number" name="textfield2" id="textfield2" required pattern="[0-9]"/></td>
+  </tr>
+  <tr>
+    <td>disease_name</td>
+    <td><input type="text" name="textfield3" id="textfield3" required /></td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+      <input name="Add" type="submit" value="Add" class="btn btn-primary"/>
+    &nbsp;</div></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+<table width="200" border="1">
+  <tr>
+    <td>Sl.no</td>
+    <td>Medicine</td>
+    <td>Dosage</td>
+    <td>Days</td>
+    <td>&nbsp;</td>
+  </tr>{% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ i.MEDICINE.name }}</td>
+      <td>{{ i.dosage }}</td>
+      <td>{{ i.days }}</td>
+    <td><a href="/doc_delete_prescription/{{ i.id }}/{{ id }}#content"class="btn btn-danger">Remove</a> </td>
+    </tr>
+      {% endfor %}
+  <tr>
+    <td colspan="5"><a href="/doc_view_appointment/{{ request.session.sch_id }}#content"class="btn btn-primary">Finish</a></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+</form>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "pharmacy/phrmy_index.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/phrmy_add_medicine_post"  onsubmit="return validate()">
+  <table class="table table-striped" border="1" style="background: #fff">
+    <tr>
+      <td>Name</td>
+      <td><input type="text" name="textfield" id="textfield" required /></td>
+    </tr>
+    <tr>
+      <td>Mg date</td>
+      <td><input type="date" name="textfield7" id="textfield7" required /></td>
+    </tr>
+    <tr>
+      <td>Ex date</td>
+      <td><input type="date" name="textfield2" id="textfield2" required /></td>
+    </tr>
+    <tr>
+      <td>Rate</td>
+      <td><input type="text" name="textfield3" id="textfield3" required/></td>
+    </tr>
+    <tr>
+      <td>Company</td>
+      <td><input type="text" name="textfield4" id="textfield4" required/></td>
+    </tr>
+    <tr>
+      <td>Components</td>
+      <td><input type="text" name="textfield5" id="textfield5" required/></td>
+    </tr>
+    <tr>
+      <td>Quantity</td>
+      <td><input type="text" name="textfield6" id="textfield6" required/></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><input type="submit" name="button" id="button" value="Add" class="btn btn-primary"/></td>
+    </tr>
+  </table>
+</form>
+    <script>
+var today = new Date();
+var dd = today.getDate();
+var mm = today.getMonth() + 1; //January is 0!
+var yyyy = today.getFullYear();
+
+if (dd < 10) {
+   dd = '0' + dd;
+}
+
+if (mm < 10) {
+   mm = '0' + mm;
+}
+
+today = yyyy + '-' + mm + '-' + dd;
+document.getElementById("textfield2").setAttribute("min", today);
+</script>
+    <script>
+var today = new Date();
+var dd = today.getDate();
+var mm = today.getMonth() + 1; //January is 0!
+var yyyy = today.getFullYear();
+
+if (dd < 10) {
+   dd = '0' + dd;
+}
+
+if (mm < 10) {
+   mm = '0' + mm;
+}
+
+today = yyyy + '-' + mm + '-' + dd;
+document.getElementById("textfield7").setAttribute("max", today);
+</script>
+    <script>
+    function validate() {
+        var rate=document.getElementById("textfield3").value;
+        if (isNaN(rate)){
+            alert('Enter valid rate');
+            return false;
+        }
+        var qty=document.getElementById("textfield6").value;
+        if (isNaN(qty)){
+            alert('Enter valid quantity');
+            return false;
+        }
+        return true;
+
+    }
+    </script>
+{% endblock %}
